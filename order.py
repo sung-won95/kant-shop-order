@@ -85,6 +85,17 @@ print("=== 6. 주문 처리 ===")
 # TODO 6. 1번 주문부터 재고를 확인하며 처리하세요.
 #         모든 상품의 재고가 충분하면 재고를 줄이고 "성공"을,
 #         하나라도 부족하면 재고를 그대로 두고 "취소"를 출력하세요.
+for order in orders:
+    ok = True
+    for name, qty in order["items"].items():  # 1) 재고 확인만
+        if products[name]["stock"] < qty:
+            ok = False
+    if ok:
+        for name, qty in order["items"].items():  # 2) 모두 충분할 때만 차감
+            products[name]["stock"] -= qty
+        print(f"{order['id']}번 주문: 성공")
+    else:
+        print(f"{order['id']}번 주문: 취소")
 
 
 print("=== 7. 남은 재고 ===")
