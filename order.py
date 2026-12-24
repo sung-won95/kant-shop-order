@@ -100,3 +100,5 @@ for order in orders:
 
 print("=== 7. 남은 재고 ===")
 # TODO 7. 주문 처리가 끝난 뒤 상품별로 남은 재고를 출력하세요.
+for name, info in products.items():
+    print(f"{name}: {info['stock']}개")
