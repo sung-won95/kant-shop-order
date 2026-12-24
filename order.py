@@ -70,6 +70,15 @@ for customer, total in totals.items():
 print("=== 5. 주문액 순위 ===")
 ranked = []  # 이미 순위를 출력한 고객 이름
 # TODO 5. totals를 이용해 총 주문액이 큰 순서로 고객을 출력하세요.
+for rank in range(1, len(totals) + 1):
+    top = None
+    for customer in totals:
+        if customer in ranked:
+            continue  # 이미 순위를 매긴 고객은 건너뜀
+        if top is None or totals[customer] > totals[top]:
+            top = customer
+    ranked.append(top)
+    print(f"{rank}위 {top}: {totals[top]}원")
 
 
 print("=== 6. 주문 처리 ===")
