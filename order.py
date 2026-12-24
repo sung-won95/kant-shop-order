@@ -31,6 +31,13 @@ for order in orders:
 print("=== 2. 할인 적용 ===")
 # TODO 2. 주문 금액이 100,000원 이상이면 10% 할인한 금액을,
 #         아니면 원래 금액을 출력하세요.
+for order in orders:
+    amount = 0
+    for name, qty in order["items"].items():  # 키와 값을 한 번에 꺼냄
+        amount += products[name]["price"] * qty
+    if amount >= 100000:
+        amount -= amount // 10  # 10% 할인
+    print(f"{order['id']}번 주문: {amount}원")
 
 
 print("=== 3. 상품별 주문 수량 ===")
